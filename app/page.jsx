@@ -1,6 +1,5 @@
 import Logo from "./components/Logo";
 import BookingForm from "./components/BookingForm";
-import AffairsLogo from "./components/AffairsLogo";
 import { site } from "./site";
 
 const ticker = ["Afro House", "Tech House", "House", "Commercial House", "Malta"];
@@ -129,7 +128,9 @@ export default function Home() {
 
           <div id="affairs" className="party affairs">
             <p className="label">05 <i>//</i> Club night</p>
-            <AffairsLogo />
+            <h2 className="affairs-logo-wrap">
+              <img className="affairs-logo" src="/images/affairs-logo.jpg" alt="Affairs" width="880" height="310" />
+            </h2>
             <p className="affairs-tag display">Good people, better nights.</p>
             <p className="party-sub">
               NIK's house and tech night at Graffiti Club, Paceville.

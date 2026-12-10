@@ -185,8 +185,9 @@ h2.display { font-size: clamp(48px, 9vw, 120px); margin: 8px 0 28px; }
 .nc-rules li { border: 1.5px solid var(--ink); padding: 6px 14px; font-weight: 500; font-size: 15px; }
 
 .affairs { background: var(--ink); }
-.affairs-logo { width: min(440px, 100%); margin: 20px 0 8px; }
-.affairs-wordmark { display: block; font-size: clamp(56px, 8vw, 128px); margin: 12px 0 8px; }
+/* logo is white-on-black: screen blend drops the black onto the dark panel */
+.affairs-logo-wrap { width: min(460px, 100%); margin: 16px 0 20px; }
+.affairs-logo { width: 100%; mix-blend-mode: screen; }
 .affairs-tag { font-size: clamp(26px, 2.8vw, 38px); margin-bottom: 16px; }
 
 /* ---------- booking ---------- */

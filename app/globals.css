@@ -92,17 +92,20 @@ h2.display { font-size: clamp(48px, 9vw, 120px); margin: 8px 0 28px; }
   display: grid; place-items: center;
   overflow: hidden;
 }
+/* decks photo sits along the bottom of the hero, fading up into black */
 .hero-bg {
-  position: absolute; inset: 0;
-  background: url("/images/hero.jpg") center 70% / cover no-repeat;
-  filter: grayscale(1) brightness(0.75);
-  transform: scale(1.04);
+  position: absolute; inset: auto 0 0 0;
+  height: max(38vh, 32vw);
+  background: url("/images/decks.jpg") center top / cover no-repeat;
+  filter: grayscale(1) brightness(0.8);
 }
-/* hide the logo baked into the photo; we draw a crisp vector one */
 .hero-bg::after {
   content: ""; position: absolute; inset: 0;
-  background: radial-gradient(ellipse 45% 30% at 50% 38%, var(--ink) 30%, transparent 75%),
-              linear-gradient(transparent 55%, var(--ink));
+  background: linear-gradient(var(--ink), transparent 35%, transparent 70%, var(--ink));
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 50% 45% at 18% 0%, rgba(244,241,234,0.09), transparent 70%);
 }
 .hero-inner {
   position: relative; text-align: center;
@@ -155,25 +158,33 @@ h2.display { font-size: clamp(48px, 9vw, 120px); margin: 8px 0 28px; }
 .player { margin-top: 24px; border: 1px solid var(--line); background: var(--ink-2); }
 .player iframe { display: block; border: 0; }
 
-.venues { list-style: none; margin-top: 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.venues li { background: var(--ink); padding: 32px 28px; display: grid; gap: 6px; }
-.venue-role { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
-.venue-role::before { content: "/// "; font-style: italic; color: var(--mute); }
-.venue-name { font-size: clamp(30px, 4vw, 48px); }
 
-/* ---------- noise complaint (inverted) ---------- */
-.nc { background: var(--bone); color: var(--ink); position: relative; overflow: hidden; }
+/* ---------- parties: Noise Complaint (light) + Affairs (dark) ---------- */
+.parties { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--line); }
+.party {
+  position: relative; overflow: hidden;
+  padding: clamp(64px, 8vw, 120px) var(--gutter);
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.party > * { position: relative; }
+.party-title { font-size: clamp(56px, 8vw, 128px); margin: 12px 0 24px; }
+.party-sub { font-size: clamp(17px, 1.6vw, 20px); max-width: 42ch; }
+.party-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: auto; padding-top: 36px; }
+
+.nc { background: var(--bone); color: var(--ink); }
 .nc::before {
   content: ""; position: absolute; inset: 0;
   background: repeating-linear-gradient(-62deg, rgba(10,10,10,0.06) 0 3px, transparent 3px 22px);
 }
-.nc-inner { position: relative; max-width: 1320px; margin: 0 auto; padding: clamp(80px, 12vw, 150px) var(--gutter); }
 .nc .label { color: #6b675f; }
 .nc .label i { color: var(--ink); }
-.nc-title { font-size: clamp(64px, 15vw, 210px); margin: 10px 0 24px; }
-.nc-sub { font-size: clamp(18px, 2vw, 22px); max-width: 46ch; }
-.nc-rules { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 36px; }
+.nc-rules { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .nc-rules li { border: 1.5px solid var(--ink); padding: 6px 14px; font-weight: 500; font-size: 15px; }
+
+.affairs { background: var(--ink); }
+.affairs-logo { width: min(440px, 100%); margin: 20px 0 8px; }
+.affairs-wordmark { display: block; font-size: clamp(56px, 8vw, 128px); margin: 12px 0 8px; }
+.affairs-tag { font-size: clamp(26px, 2.8vw, 38px); margin-bottom: 16px; }
 
 /* ---------- booking ---------- */
 .book { display: grid; grid-template-columns: 4fr 6fr; gap: clamp(32px, 6vw, 96px); }
@@ -206,9 +217,8 @@ h2.display { font-size: clamp(48px, 9vw, 120px); margin: 8px 0 28px; }
 /* ---------- mobile ---------- */
 @media (max-width: 860px) {
   .nav nav { display: none; }
-  .about, .book { grid-template-columns: 1fr; }
+  .about, .book, .parties { grid-template-columns: 1fr; }
   .about-photo { max-width: 460px; }
-  .venues { grid-template-columns: 1fr; }
   .form { grid-template-columns: 1fr; }
   .genres li { flex-direction: column; gap: 4px; }
 }

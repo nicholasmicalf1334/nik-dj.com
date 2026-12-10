@@ -1,5 +1,6 @@
 import Logo from "./components/Logo";
 import BookingForm from "./components/BookingForm";
+import AffairsLogo from "./components/AffairsLogo";
 import { site } from "./site";
 
 const ticker = ["Afro House", "Tech House", "House", "Commercial House", "Malta"];
@@ -14,8 +15,8 @@ export default function Home() {
         <nav>
           <a href="#about">About</a>
           <a href="#sound">Sound</a>
-          <a href="#residency">Residency</a>
           <a href="#noise-complaint">Noise Complaint</a>
+          <a href="#affairs">Affairs</a>
         </nav>
         <a href="#book" className="btn btn-sm">Book NIK</a>
       </header>
@@ -69,7 +70,7 @@ export default function Home() {
             <dl className="facts">
               <div><dt>Resident</dt><dd>Barracuda Rooftop Lounge</dd></div>
               <div><dt>Certified</dt><dd>Malta School of Sound</dd></div>
-              <div><dt>Founder</dt><dd>Noise Complaint</dd></div>
+              <div><dt>Founder</dt><dd>Affairs · Noise Complaint</dd></div>
             </dl>
           </div>
         </section>
@@ -103,26 +104,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* RESIDENCY */}
-        <section id="residency" className="section">
-          <p className="label">04 <i>//</i> Residency &amp; Venues</p>
-          <ul className="venues">
-            {site.venues.map((v) => (
-              <li key={v.name}>
-                <span className="venue-role">{v.role}</span>
-                <span className="venue-name display">{v.name}</span>
-                <span className="venue-where muted">{v.where}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* NOISE COMPLAINT */}
-        <section id="noise-complaint" className="nc">
-          <div className="nc-inner">
-            <p className="label">05 <i>//</i> The party</p>
-            <h2 className="nc-title display">Noise<br />Complaint</h2>
-            <p className="nc-sub">
+        {/* PARTIES: Noise Complaint + Affairs, side by side */}
+        <section className="parties">
+          <div id="noise-complaint" className="party nc">
+            <p className="label">04 <i>//</i> The party</p>
+            <h2 className="party-title display">Noise<br />Complaint</h2>
+            <p className="party-sub">
               NIK's own party concept. The next one is in the works.
               Date and location drop on Instagram first.
             </p>
@@ -131,9 +118,29 @@ export default function Home() {
               <li>Happy hour 8–10PM</li>
               <li>No dress code</li>
             </ul>
-            <a href={site.links.noiseComplaint} className="btn btn-dark" target="_blank" rel="noreferrer">
-              Follow @noise__complaint__
-            </a>
+            <div className="party-cta">
+              <a href={site.links.noiseComplaint} className="btn btn-dark" target="_blank" rel="noreferrer">
+                @noise__complaint__
+              </a>
+            </div>
+          </div>
+
+          <div id="affairs" className="party affairs">
+            <p className="label">05 <i>//</i> Club night</p>
+            <AffairsLogo />
+            <p className="affairs-tag display">Good people, better nights.</p>
+            <p className="party-sub">
+              NIK's house and tech night at Graffiti Club, Paceville.
+              10PM till 4AM, with a rotating DJ lineup.
+            </p>
+            <div className="party-cta">
+              <a href={site.links.affairs} className="btn" target="_blank" rel="noreferrer">
+                Tickets at affairs.mt
+              </a>
+              <a href={site.links.affairsInstagram} className="btn btn-ghost" target="_blank" rel="noreferrer">
+                @affairs.mt
+              </a>
+            </div>
           </div>
         </section>
 
@@ -157,6 +164,7 @@ export default function Home() {
           <a href={site.links.instagram} target="_blank" rel="noreferrer">Instagram</a>
           <a href={site.links.soundcloud} target="_blank" rel="noreferrer">SoundCloud</a>
           <a href={site.links.noiseComplaint} target="_blank" rel="noreferrer">Noise Complaint</a>
+          <a href={site.links.affairs} target="_blank" rel="noreferrer">Affairs</a>
         </div>
         <p className="muted small">© {new Date().getFullYear()} NIK · Malta</p>
       </footer>

@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "nik-dj",
+  "name": "nik-dj-com",
   "compatibility_date": "2025-09-01",
   // Serve the static Next.js export. No Worker script needed.
   "assets": {

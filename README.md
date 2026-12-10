@@ -40,9 +40,10 @@ The domain is registered at SiteGround, but its DNS must move to Cloudflare:
 
 ### 3. Attach nik-dj.com to the Worker
 
-In Cloudflare DNS, **delete** the old `A` records for `nik-dj.com` and `www` (they point to
-SiteGround's `35.214.231.164`). The next deploy attaches both domains automatically (see `routes` in
-`wrangler.jsonc`). Or: Worker → **Settings → Domains & Routes → Add custom domain**.
+1. In Cloudflare DNS, **delete** the old `A` records for `nik-dj.com` and `www` (they point to
+   SiteGround's `35.214.231.164`).
+2. Worker `nik-dj` → **Settings → Domains & Routes → Add → Custom domain** → `nik-dj.com`.
+   Repeat for `www.nik-dj.com`.
 
 ### 4. Cancel WordPress hosting
 

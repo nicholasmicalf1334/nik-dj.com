@@ -7,11 +7,7 @@
     "directory": "./out",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
-  },
-  // Custom domains: only works once nik-dj.com is ACTIVE in Cloudflare
-  // (nameservers switched at SiteGround). See README step 3.
-  "routes": [
-    { "pattern": "nik-dj.com", "custom_domain": true },
-    { "pattern": "www.nik-dj.com", "custom_domain": true }
-  ]
+  }
+  // Custom domain (nik-dj.com) is attached in the Cloudflare dashboard:
+  // Worker → Settings → Domains & Routes. See README.
 }

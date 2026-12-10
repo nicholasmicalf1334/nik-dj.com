@@ -1,0 +1,9 @@
+# Keep old WordPress URLs working
+/events /#residency 301
+/events/ /#residency 301
+/booking /#book 301
+/booking/ /#book 301
+/noise-complaint /#noise-complaint 301
+/noise-complaint/ /#noise-complaint 301
+/gallery /#about 301
+/gallery/ /#about 301

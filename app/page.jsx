@@ -108,7 +108,9 @@ export default function Home() {
         <section className="parties">
           <div id="noise-complaint" className="party nc">
             <p className="label">04 <i>//</i> The party</p>
-            <h2 className="party-title display">Noise<br />Complaint</h2>
+            <h2 className="nc-logo-wrap">
+              <img className="nc-logo" src="/images/noise-complaint-logo.jpg" alt="Noise Complaint" width="1230" height="430" />
+            </h2>
             <p className="party-sub">
               NIK's own party concept. The next one is in the works.
               Date and location drop on Instagram first.

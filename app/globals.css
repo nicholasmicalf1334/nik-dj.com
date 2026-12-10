@@ -178,6 +178,9 @@ h2.display { font-size: clamp(48px, 9vw, 120px); margin: 8px 0 28px; }
 }
 .nc .label { color: #6b675f; }
 .nc .label i { color: var(--ink); }
+/* logo is white-on-black: invert to black, multiply drops the white box onto the bone panel */
+.nc-logo-wrap { margin: 20px 0 24px; width: min(440px, 100%); }
+.nc-logo { width: 100%; filter: invert(1); mix-blend-mode: multiply; }
 .nc-rules { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .nc-rules li { border: 1.5px solid var(--ink); padding: 6px 14px; font-weight: 500; font-size: 15px; }
 

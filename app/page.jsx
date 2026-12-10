@@ -2,7 +2,30 @@ import Logo from "./components/Logo";
 import BookingForm from "./components/BookingForm";
 import { site } from "./site";
 
-const ticker = ["Afro House", "Tech House", "House", "Commercial House", "Malta"];
+const tickerA = ["Afro House", "Tech House", "House", "Commercial House"];
+const tickerB = ["NIK", "Affairs", "Noise Complaint", "Malta"];
+
+// One scrolling band. The items repeat enough times that each half is wider
+// than the screen, so the -50% loop is seamless with no gap.
+function Band({ items, sep, className, reverse = false, outline = false }) {
+  const half = [0, 1, 2].flatMap(() => items);
+  return (
+    <div className={`tape-band ${className}`}>
+      <div className={`tape-track${reverse ? " rev" : ""}`}>
+        {[0, 1].map((h) => (
+          <span key={h} className="tape-half">
+            {half.map((t, i) => (
+              <span key={i} className={outline && i % 2 ? "tape-item tape-outline" : "tape-item"}>
+                {t}
+                <i className="tape-sep">{sep}</i>
+              </span>
+            ))}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -36,19 +59,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* TICKER */}
-        <div className="ticker" aria-hidden="true">
-          <div className="ticker-track">
-            {[0, 1].map((k) => (
-              <span key={k}>
-                {ticker.map((t) => (
-                  <span key={t}>
-                    {t} <i className="slashes">///</i>{" "}
-                  </span>
-                ))}
-              </span>
-            ))}
-          </div>
+        {/* TICKER: two crossing tape bands scrolling opposite ways */}
+        <div className="tape" aria-hidden="true">
+          <Band className="tape-b" items={tickerB} sep="✦" reverse outline />
+          <Band className="tape-a" items={tickerA} sep="//" />
         </div>
 
         {/* ABOUT */}
